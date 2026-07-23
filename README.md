@@ -1,5 +1,3 @@
-已将正文压缩为核心机制，删除其中所有池化、仿生和具体应用细节；这些内容统一移到扩展部分。
-
 # Attention-Ray-Spatial-Mamba
 
 ## Core Idea
