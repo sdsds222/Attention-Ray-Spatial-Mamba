@@ -1,3 +1,4 @@
+# Attention-Ray-Spatial-Mamba
 Core Idea
 
 Most Vision Mamba methods focus on how to flatten spatial data into a one-dimensional token sequence. Different approaches mainly differ in their scan order, such as row scan, column scan, zigzag scan, cross scan or ring scan. Although these strategies preserve different spatial relationships, Mamba still processes a sequence of individual tokens.
@@ -70,6 +71,17 @@ Potential Applications
 
 This framework can be applied to image understanding, video analysis, point clouds, medical imaging, robotics, autonomous driving, remote sensing, and other tasks that require efficient spatial reasoning.
 
+extension:
+
+1. The attention ray does not necessarily scan from outside to inside or vice versa; instead, after a bidirectional scan, the data from both sides of a specific pixel along the ray can be captured. This allows maintaining the center point fixed while dynamically focusing on any position by reusing precomputed results cached on each ring.
+
+2. For video tasks, if multiple frames are sampled and processed as a batch, the outer rings can have a lower sampling frequency than the inner rings.
+
+3. The outer ring can adjust its sampling density in an equal-density manner compared to the inner ring.
+4. Training can be conducted using data from FPS shooting games (gun practice) or data from mouse and eye-tracking devices.
+
+# Attention-Ray-Spatial-Mamba
+
 核心思想
 
 现有的 Vision Mamba 大多关注如何将二维或三维空间展开为一维 Token 序列。不同方法主要通过设计不同的扫描路径来保留空间关系，例如行扫描、列扫描、交叉扫描、窗口扫描或环形扫描等，但本质上仍然是让 Mamba 按照 Token 序列进行状态传播。
@@ -139,3 +151,9 @@ This framework can be applied to image understanding, video analysis, point clou
 应用方向
 
 该框架适用于图像理解、视频分析、三维点云、医学影像、遥感检测、机器人感知、自动驾驶以及其他需要空间建模和区域聚焦的视觉任务。
+
+扩展：
+1. 注意力射线不一定从外向内或者从内向外，也可以双向扫描后，取射线所经过的某个像素点的两侧双向的扫描数据，这样就可以保持中心点位置不动，利用各个圈上原有缓存的计算结果，动态聚焦任意位置。
+2. 对于视频任务，如果以多张图片为一个批次采样识别，外侧环的采样频率可以比内侧环更低。
+3. 外侧环可以比内侧环等密度地调整环上采样点密度。
+4. 可以使用FPS射击游戏（练枪）的数据或者鼠标和眼动仪的数据进行训练。
