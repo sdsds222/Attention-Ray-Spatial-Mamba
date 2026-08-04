@@ -118,6 +118,9 @@ It is especially suitable for sequential or interactive environments in which th
 
 8. Training data can include FPS gun-practice recordings, synchronized gameplay video, target events, mouse trajectories, camera poses, and eye-tracking measurements. Gaze data can supervise the selected focus, while mouse and camera movement supervise the resulting action. Mouse sensitivity, DPI, field of view, and screen resolution should be normalized by converting raw mouse movement into camera-angle changes.
 
+9. Scale-Invariant Feature Transform (SIFT) operators or Difference of Gaussians (DoG) can be introduced as a low-level, unconditional reflex feature radar. During the spatial-ring preprocessing stage, they rapidly capture physical edges, corners, and sudden surprise points in the image, replacing blind or random ray addressing. Attention rays can be directly guided by the geometric coordinates of these SIFT feature points, reducing ray addressing overhead from dense exhaustive search to sparse feature-point level.
+
+10. The spatial center and focus coordinates do not need to be fixed at the geometric center of the image; instead, they support dynamic displacement driven by model predictions or the hit points of SIFT features. When a ray locks onto a specific feature point, the framework can instantly "saccade" and anchor the coordinate center to that feature point location, achieving a dynamic local airdrop of the high-resolution inner rings. This perfectly replicates the physiological eye-movement law of human vision: "peripheral capture of mutations \rightarrow saccadic redirection \rightarrow foveal deep focusing."
 
 ---
 
