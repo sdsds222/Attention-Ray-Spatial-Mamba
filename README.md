@@ -122,6 +122,15 @@ It is especially suitable for sequential or interactive environments in which th
 
 10. The spatial center and focus coordinates do not need to be fixed at the geometric center of the image; instead, they support dynamic displacement driven by model predictions or the hit points of SIFT features. When a ray locks onto a specific feature point, the framework can instantly "saccade" and anchor the coordinate center to that feature point location, achieving a dynamic local airdrop of the high-resolution inner rings. This perfectly replicates the physiological eye-movement law of human vision: "peripheral capture of mutations \rightarrow saccadic redirection \rightarrow foveal deep focusing."
 
+11. SIFT, DoG, or a lightweight convolutional network can first generate multiple sparse feature points across the image. The feature point closest to the center of the overall feature-point distribution can then be selected as the spatial core, around which concentric spatial rings are constructed.
+
+12. Attention rays are drawn from the core toward the other feature points. Each ring is fully processed by clockwise and counterclockwise Mamba propagation, but the two directional states are stored only at the intersections between the rings and attention rays, forming a globally propagated but sparsely read spatial-state cache.
+
+13. An anti-attention ray can be determined from the largest angular gap between the attention rays. This direction is used as the start and end seam of the closed ring sequences, keeping the artificial Mamba sequence boundary away from important feature directions.
+
+14. Each attention ray collects the bidirectional states from its intersections with different spatial rings and forms an independent radial Spatial State Sequence. The outputs of multiple rays are then weighted and fused at the core to produce the final spatial representation.
+
+15. As a further extension, the spatial core can move between feature points. The current focal point uses attention-ray information to select the next feature point, allowing multiple focal transitions until the model produces a termination signal, forming a sequential visual scanpath similar to eye movements.
 ---
 
 # Attention-Ray-Spatial-Mamba
@@ -251,3 +260,12 @@ Mamba 处理的不再是单个展开的 Token 序列，而是可重复利用的�
 
 10. 空间中心和焦点坐标无需固定在图像几何中心，而是支持随模型预测或 SIFT 特征点的命中发生动态位移。当射线锁定某个特征点时，框架可将坐标中心瞬间眼跳并锚定至该特征点位置，实现高分辨率内层环的动态局部空投。这完美复刻了人类视觉中“余光捕捉突变-眼跳重定向-中央凹深度对焦”的生理眼动规律。
 
+11. 可以先利用 SIFT、DoG 或轻量卷积网络在全图生成多个稀疏特征点，并选择最接近特征点整体中心的真实特征点作为空间核心，以该点建立向外围扩展的同心空间环。
+
+12. 从中心特征点向其他特征点建立注意力射线。空间环执行完整的顺时针和逆时针 Mamba 状态传播，但只在注意力射线与各空间环的交点处保存两个方向的状态，从而形成“全局传播、稀疏读取”的空间状态缓存。
+
+13. 可以根据所有注意力射线之间的最大空隙计算一条反注意力射线，并将该方向作为所有闭合空间环的扫描起点和终点，使 Mamba 的人工序列边界尽可能远离重要特征方向。
+
+14. 多条注意力射线分别收集不同空间环上的双向交点状态，并形成独立的径向空间状态序列。各射线结果最终在核心位置根据重要程度进行加权融合，得到最终空间表示。
+
+15. 在进一步扩展中，可以允许核心在不同特征点之间跳转：当前特征点根据其他候选特征点的注意力射线结果选择下一个焦点，经过多次跳转后由模型输出终止信号，从而形成类似连续眼动的视觉扫描过程。
